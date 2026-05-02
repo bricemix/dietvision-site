@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n-title="true">DietVision — Mange. Scanne. Progresse.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --lime: #C8FF00;
+      --lime-dark: #9ecc00;
+      --green: #2a6e00;
+      --dark: #111111;
+      --gray: #6b7280;
+      --light: #f8f9f4;
+      --white: #ffffff;
+      --border: #e8ece0;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; color: var(--dark); background: var(--white); line-height: 1.6; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px; height: 68px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-text { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; line-height: 1; }
+    .nav-logo-text span:first-child { color: var(--dark); }
+    .nav-logo-text span:last-child { color: var(--green); }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a { text-decoration: none; color: var(--gray); font-size: 14px; font-weight: 500; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--dark); }
+    .nav-cta { background: var(--dark); color: var(--white); padding: 10px 22px; border-radius: 100px; font-size: 14px; font-weight: 600; text-decoration: none; transition: background 0.15s; }
+    .nav-cta:hover { background: #333; }
+
+    /* HERO */
+    .hero {
+      min-height: 92vh; display: flex; align-items: center;
+      background: var(--light);
+      padding: 80px 48px 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -120px; right: -80px;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,255,0,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { max-width: 1140px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--lime); color: var(--dark); font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 100px; letter-spacing: 0.5px; margin-bottom: 28px; }
+    .hero-badge svg { flex-shrink: 0; }
+    h1 { font-size: clamp(40px, 5vw, 64px); font-weight: 900; line-height: 1.05; letter-spacing: -2px; color: var(--dark); margin-bottom: 24px; text-wrap: pretty; }
+    h1 em { font-style: normal; color: var(--green); }
+    .hero-sub { font-size: 18px; color: var(--gray); margin-bottom: 40px; max-width: 480px; line-height: 1.7; }
+    .hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+    .btn-dark { background: var(--dark); color: var(--white); padding: 16px 32px; border-radius: 100px; font-size: 15px; font-weight: 700; text-decoration: none; transition: background 0.15s; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-dark:hover { background: #222; }
+    .btn-outline { border: 2px solid var(--dark); color: var(--dark); padding: 14px 28px; border-radius: 100px; font-size: 15px; font-weight: 600; text-decoration: none; transition: all 0.15s; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-outline:hover { background: var(--dark); color: var(--white); }
+    .hero-stores { display: flex; gap: 12px; }
+    .store-badge { display: flex; align-items: center; gap: 10px; background: var(--dark); color: var(--white); padding: 10px 18px; border-radius: 12px; text-decoration: none; transition: opacity 0.15s; }
+    .store-badge:hover { opacity: 0.8; }
+    .store-badge-label { display: flex; flex-direction: column; }
+    .store-badge-label small { font-size: 10px; color: rgba(255,255,255,0.6); font-weight: 400; line-height: 1; }
+    .store-badge-label strong { font-size: 14px; font-weight: 700; line-height: 1.3; }
+
+    /* Phone mockup */
+    .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; perspective: 1000px; }
+    .phone-wrap {
+      position: relative; width: 360px;
+      animation: phoneFloat 4s ease-in-out infinite;
+      will-change: transform;
+    }
+    @keyframes phoneFloat {
+      0%   { transform: translateY(0px); }
+      50%  { transform: translateY(-18px); }
+      100% { transform: translateY(0px); }
+    }
+    .phone-wrap img {
+      width: 100%; display: block;
+      filter: drop-shadow(0 32px 48px rgba(0,0,0,0.18)) drop-shadow(0 8px 16px rgba(0,0,0,0.10));
+      transition: filter 0.3s ease;
+    }
+    /* Glow under phone that moves with float */
+    .phone-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: -24px; left: 50%; transform: translateX(-50%);
+      width: 60%; height: 32px;
+      background: radial-gradient(ellipse, rgba(200,255,0,0.22) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: glowPulse 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes glowPulse {
+      0%   { opacity: 1; transform: translateX(-50%) scaleX(1); }
+      50%  { opacity: 0.4; transform: translateX(-50%) scaleX(0.75); }
+      100% { opacity: 1; transform: translateX(-50%) scaleX(1); }
+    }
+    .floating-tag {
+      position: absolute; background: white; border-radius: 14px; padding: 10px 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.10); font-size: 12px; font-weight: 600; white-space: nowrap;
+      display: flex; align-items: center; gap: 8px;
+      animation: phoneFloat 4s ease-in-out infinite;
+    }
+    .tag-1 { top: 100px; right: -80px; animation-delay: -1s; }
+    .tag-2 { bottom: 160px; left: -90px; animation-delay: -2.5s; }
+    .tag-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); flex-shrink: 0; }
+    .tag-dot-green { background: #22c55e; }
+
+    /* HOW IT WORKS */
+    section { padding: 100px 48px; }
+    .section-inner { max-width: 1140px; margin: 0 auto; }
+    .section-label { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--green); margin-bottom: 16px; }
+    h2 { font-size: clamp(32px, 4vw, 52px); font-weight: 800; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 16px; }
+    .section-sub { font-size: 17px; color: var(--gray); max-width: 520px; line-height: 1.7; margin-bottom: 64px; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .step { position: relative; }
+    .step-num { font-size: 72px; font-weight: 900; line-height: 1; color: rgba(200,255,0,0.25); letter-spacing: -3px; margin-bottom: 8px; }
+    .step-icon { width: 52px; height: 52px; background: var(--lime); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+    .step h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.3px; }
+    .step p { font-size: 15px; color: var(--gray); line-height: 1.7; }
+    .step-connector { position: absolute; top: 80px; right: -16px; width: 32px; height: 2px; background: var(--border); z-index: 1; }
+
+    /* FEATURES strip */
+    .features-strip { background: var(--dark); padding: 80px 48px; }
+    .features-strip .section-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .features-strip h2 { color: white; }
+    .features-strip .section-label { color: var(--lime); }
+    .feature-list { display: flex; flex-direction: column; gap: 20px; }
+    .feature-item { display: flex; align-items: flex-start; gap: 16px; }
+    .feature-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); flex-shrink: 0; margin-top: 7px; }
+    .feature-item-text strong { display: block; color: white; font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+    .feature-item-text span { color: rgba(255,255,255,0.45); font-size: 14px; line-height: 1.6; }
+    .features-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .feat-card { background: #1a1a1a; border-radius: 20px; padding: 24px; border: 1px solid #2a2a2a; }
+    .feat-card-icon { width: 44px; height: 44px; background: rgba(200,255,0,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+    .feat-card h4 { color: white; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .feat-card p { color: rgba(255,255,255,0.4); font-size: 12px; line-height: 1.6; }
+    .feat-card.large { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; }
+    .feat-card.large .feat-card-icon { flex-shrink: 0; }
+
+    /* PRICING */
+    .pricing { background: var(--light); }
+    .free-trial-banner {
+      background: var(--lime); border-radius: 20px; padding: 20px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 48px;
+    }
+    .free-trial-banner strong { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+    .free-trial-banner span { font-size: 14px; color: rgba(0,0,0,0.6); }
+    .free-trial-cta { background: var(--dark); color: white; padding: 12px 24px; border-radius: 100px; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .plan-card { background: white; border-radius: 24px; padding: 32px; border: 2px solid var(--border); position: relative; transition: border-color 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; flex: 1; padding-bottom: 32px; }
+    .plan-card:hover { border-color: rgba(200,255,0,0.5); box-shadow: 0 8px 40px rgba(200,255,0,0.1); }
+    .plan-card.popular { border-color: var(--lime); box-shadow: 0 8px 40px rgba(200,255,0,0.15); }
+    .popular-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--lime); color: var(--dark); font-size: 11px; font-weight: 800; padding: 4px 14px; border-radius: 100px; letter-spacing: 0.5px; white-space: nowrap; }
+    .plan-name { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gray); margin-bottom: 8px; }
+    .plan-price { display: flex; align-items: baseline; gap: 4px; margin-bottom: 4px; }
+    .plan-price strong { font-size: 52px; font-weight: 900; letter-spacing: -3px; line-height: 1; }
+    .plan-price span { font-size: 16px; color: var(--gray); }
+    .plan-desc { font-size: 13px; color: var(--gray); margin-bottom: 28px; line-height: 1.5; }
+    .plan-features li { font-size: 14px; display: flex; align-items: flex-start; gap: 10px; color: #374151; }
+    .plan-features li svg { flex-shrink: 0; margin-top: 2px; color: var(--green); }
+    .plan-features li.off { color: #bbb; }
+    .plan-features li.off svg { color: #ddd; }
+    .plan-btn { display: block; text-align: center; padding: 14px; border-radius: 100px; font-size: 14px; font-weight: 700; text-decoration: none; transition: all 0.15s; }
+    .plan-btn-dark { background: var(--dark); color: white; }
+    .plan-btn-dark:hover { background: #333; }
+    .plan-btn-lime { background: var(--lime); color: var(--dark); }
+    .plan-btn-lime:hover { background: #d8ff33; }
+    .plan-btn-outline { border: 2px solid var(--border); color: var(--dark); }
+    .plan-btn-outline:hover { border-color: var(--dark); }
+
+    /* TESTIMONIALS */
+    .testimonials { background: white; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .testi-card { background: var(--light); border-radius: 20px; padding: 28px; border: 1px solid var(--border); }
+    .testi-stars { display: flex; gap: 3px; margin-bottom: 16px; }
+    .testi-stars span { color: var(--lime-dark); font-size: 16px; }
+    .testi-text { font-size: 15px; color: #374151; line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--lime); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; flex-shrink: 0; }
+    .testi-info strong { display: block; font-size: 14px; font-weight: 700; }
+    .testi-info span { font-size: 12px; color: var(--gray); }
+
+    /* FAQ */
+    .faq { background: var(--light); }
+    .faq-list { max-width: 720px; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: white; border-radius: 16px; border: 1px solid var(--border); overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; background: none; border: none; padding: 22px 28px; font-size: 15px; font-weight: 600; color: var(--dark); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; transition: background 0.1s; font-family: 'Inter', sans-serif; }
+    .faq-q:hover { background: var(--light); }
+    .faq-icon { width: 28px; height: 28px; background: var(--light); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.15s; }
+    .faq-item.open .faq-icon { background: var(--lime); }
+    .faq-a { display: none; padding: 0 28px 22px; font-size: 14px; color: var(--gray); line-height: 1.8; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-q { color: var(--green); }
+
+    /* CTA FINAL */
+    .cta-section { background: var(--dark); padding: 100px 48px; text-align: center; }
+    .cta-section h2 { color: white; margin-bottom: 16px; }
+    .cta-section p { color: rgba(255,255,255,0.5); font-size: 17px; margin-bottom: 48px; }
+    .cta-stores { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+    /* FOOTER */
+    footer { background: var(--dark); border-top: 1px solid #1e1e1e; padding: 40px 48px; }
+    .footer-inner { max-width: 1140px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .footer-logo span:first-child { color: white; font-weight: 800; }
+    .footer-logo span:last-child { color: var(--lime); font-weight: 800; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { color: rgba(255,255,255,0.35); font-size: 13px; text-decoration: none; transition: color 0.15s; }
+    .footer-links a:hover { color: white; }
+    .footer-copy { color: rgba(255,255,255,0.25); font-size: 12px; }
+
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 60px 24px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      .phone-wrap { margin: 0 auto; }
+      section { padding: 72px 24px; }
+      .steps { grid-template-columns: 1fr; }
+      .step-connector { display: none; }
+      .features-strip { padding: 72px 24px; }
+      .features-strip .section-inner { grid-template-columns: 1fr; }
+      .plans { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      footer { padding: 32px 24px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 1024 1024" style="border-radius:8px;flex-shrink:0">
+      <rect width="1024" height="1024" rx="220" fill="#111111"></rect>
+      <path d="M160,160 L280,160 M160,160 L160,280" fill="none" stroke="#C8FF00" stroke-width="28" stroke-linecap="round"></path>
+      <path d="M864,160 L744,160 M864,160 L864,280" fill="none" stroke="#C8FF00" stroke-width="28" stroke-linecap="round"></path>
+      <path d="M160,864 L280,864 M160,864 L160,744" fill="none" stroke="#C8FF00" stroke-width="28" stroke-linecap="round"></path>
+      <path d="M864,864 L744,864 M864,864 L864,744" fill="none" stroke="#C8FF00" stroke-width="28" stroke-linecap="round"></path>
+      <circle cx="512" cy="512" r="280" fill="none" stroke="#C8FF00" stroke-width="18"></circle>
+      <circle cx="512" cy="512" r="220" fill="#1a1a1a" stroke="#252525" stroke-width="6"></circle>
+      <line x1="460" y1="360" x2="460" y2="664" stroke="#C8FF00" stroke-width="22" stroke-linecap="round"></line>
+      <line x1="428" y1="360" x2="428" y2="444" stroke="#C8FF00" stroke-width="16" stroke-linecap="round"></line>
+      <line x1="492" y1="360" x2="492" y2="444" stroke="#C8FF00" stroke-width="16" stroke-linecap="round"></line>
+      <path d="M428,444 Q460,480 492,444" fill="none" stroke="#C8FF00" stroke-width="16" stroke-linecap="round"></path>
+      <line x1="564" y1="360" x2="564" y2="664" stroke="#C8FF00" stroke-width="22" stroke-linecap="round"></line>
+      <path d="M564,360 Q618,430 564,500" fill="#1a1a1a" stroke="#C8FF00" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"></path>
+      <circle cx="512" cy="522" r="46" fill="#C8FF00"></circle>
+      <circle cx="512" cy="522" r="18" fill="#111111"></circle>
+    </svg>
+    <div class="nav-logo-text"><span>Diet</span><span>Vision</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="#how" data-i18n="nav_how">Comment ça marche</a>
+    <a href="#pricing" data-i18n="nav_pricing">Tarifs</a>
+    <a href="#faq" data-i18n="nav_faq">FAQ</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <!-- Lang toggle -->
+    <div id="lang-toggle" onclick="toggleLang()" style="display:flex;align-items:center;gap:6px;background:#f3f4f6;border-radius:100px;padding:5px 12px;cursor:pointer;font-size:13px;font-weight:700;user-select:none;transition:background 0.15s" title="Switch language">
+      <span id="lang-flag">🇫🇷</span>
+      <span id="lang-label">FR</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg>
+    </div>
+    <a href="#pricing" class="nav-cta" data-i18n="nav_cta">Essai gratuit 7 jours</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span data-i18n="hero_badge">IA · Nutrition · Suivi</span>
+      </div>
+      <h1><span data-i18n="hero_h1">Mange mieux.<br>Avec l'<em>intelligence</em><br>comme coach.</span></h1>
+      <p class="hero-sub"><span data-i18n="hero_sub">Scannez vos repas, suivez vos macros et discutez avec un coach IA personnel. Votre transformation commence aujourd'hui.</span></p>
+      <div class="hero-actions">
+        <a href="#pricing" class="btn-dark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Commencer gratuitement
+        </a>
+        <a href="#how" class="btn-outline" data-i18n="hero_how">Voir comment ça marche</a>
+      </div>
+      <div class="hero-stores">
+        <a href="#" class="store-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          <div class="store-badge-label"><small>Télécharger sur l'</small><strong>App Store</strong></div>
+        </a>
+        <a href="#" class="store-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.35.2.74.24 1.12.1l12.09-6.97-2.59-2.59-10.62 9.46zm15.48-9.09L16.2 13.1l2.72-2.72L21.7 12c.78.45.78 1.18 0 1.63l-3.04 1.04zM2.06.69C1.71 1.01 1.5 1.53 1.5 2.22v19.56c0 .69.21 1.21.56 1.53l.08.07L13.22 12v-.28L2.14.62l-.08.07zm11.67 12.87L2.06 24l12.09-6.97-2.42-2.42.08.07L13.73 12v.56z"/></svg>
+          <div class="store-badge-label"><small>Disponible sur</small><strong>Google Play</strong></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Phone mockup -->
+    <div class="hero-visual">
+      <div class="phone-wrap">
+        <img src="uploads/phone-app.png" alt="DietVision App — Analyse d'un repas" />
+        <!-- Floating tags -->
+        <div class="floating-tag tag-1">
+          <div class="tag-dot"></div>
+          <span>410 kcal analysées</span>
+        </div>
+        <div class="floating-tag tag-2">
+          <div class="tag-dot tag-dot-green"></div>
+          <span>Score santé : 9/10</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-inner">
+    <div class="section-label" data-i18n="how_label">Comment ça marche</div>
+    <h2 data-i18n="how_h2">Simple comme<br>prendre une photo.</h2>
+    <p class="section-sub"><span data-i18n="how_sub">Pas de saisie manuelle fastidieuse. DietVision analyse vos repas en quelques secondes grâce à l'IA.</span></p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </div>
+        <h3>Photographiez votre repas</h3>
+        <p>Prenez une photo ou scannez un code-barres. Notre IA identifie les aliments et calcule instantanément les valeurs nutritionnelles.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Suivez vos macros</h3>
+        <p>Calories, protéines, glucides, lipides — tout est tracé automatiquement. Votre historique est disponible en un coup d'œil.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>Chattez avec votre coach IA</h3>
+        <p>Posez toutes vos questions nutritionnelles. Votre coach IA personnalisé répond 24/7 et s'adapte à vos objectifs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES DARK STRIP -->
+<div class="features-strip">
+  <div class="section-inner">
+    <div>
+      <div class="section-label">Fonctionnalités</div>
+      <h2 style="color:white;margin-bottom:16px">Tout ce dont vous<br>avez besoin.</h2>
+      <p style="color:rgba(255,255,255,0.4);font-size:17px;line-height:1.7;margin-bottom:40px">Une app complète pour prendre le contrôle de votre alimentation, sans prise de tête.</p>
+      <div class="feature-list">
+        <div class="feature-item"><div class="feature-dot"></div><div class="feature-item-text"><strong>Analyse IA instantanée</strong><span>Reconnaissance d'aliments par photo en moins de 3 secondes</span></div></div>
+        <div class="feature-item"><div class="feature-dot"></div><div class="feature-item-text"><strong>Historique complet</strong><span>Tous vos repas archivés, graphiques hebdomadaires et mensuels</span></div></div>
+        <div class="feature-item"><div class="feature-dot"></div><div class="feature-item-text"><strong>Coach IA illimité</strong><span>Chatbot nutritionnel disponible 24/7, sans limite de messages</span></div></div>
+        <div class="feature-item"><div class="feature-dot"></div><div class="feature-item-text"><strong>Suggestions personnalisées</strong><span>Plans alimentaires adaptés à vos objectifs et préférences</span></div></div>
+        <div class="feature-item"><div class="feature-dot"></div><div class="feature-item-text"><strong>Objectifs & progression</strong><span>Définissez vos cibles et suivez vos progrès semaine par semaine</span></div></div>
+      </div>
+    </div>
+    <div class="features-visual">
+      <div class="feat-card">
+        <div class="feat-card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8FF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </div>
+        <h4>Scan IA</h4>
+        <p>Photo ou code-barres, résultat immédiat</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8FF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h4>Macros live</h4>
+        <p>Suivi en temps réel de vos nutriments</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8FF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h4>Coach IA</h4>
+        <p>Conseils personnalisés 24h/24</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8FF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <h4>Objectifs</h4>
+        <p>Progression semaine par semaine</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-inner">
+    <div class="section-label" data-i18n="pricing_label">Tarifs</div>
+    <h2 data-i18n="pricing_h2">Choisissez votre plan.</h2>
+    <p class="section-sub"><span data-i18n="pricing_sub">Commencez gratuitement, sans carte bancaire. Passez au premium quand vous êtes prêt·e.</span></p>
+
+    <!-- Free trial banner -->
+    <div class="free-trial-banner">
+      <div>
+        <strong>7 jours d'essai gratuit sur tous les plans</strong>
+        <div><span>Aucune carte requise · Annulation à tout moment</span></div>
+      </div>
+      <a href="#" class="free-trial-cta">Commencer l'essai</a>
+    </div>
+
+    <div class="plans">
+      <!-- Plan 1 — Starter -->
+      <div class="plan-card">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price"><strong>2,99</strong><span>€ / mois</span></div>
+        <p class="plan-desc">Commencez à analyser vos repas et suivez votre alimentation au quotidien.</p>
+        <ul class="plan-features">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            10 photos analysées par mois
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Chatbot IA nutritionnel
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Suivi calories & macronutriments
+          </li>
+          <li class="off">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Suggestions de plats
+          </li>
+          <li class="off">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Rapport mensuel par email
+          </li>
+        </ul>
+        <a href="#" class="plan-btn plan-btn-outline">Essayer 7 jours gratuits</a>
+      </div>
+
+      <!-- Plan 2 — Pro (popular) -->
+      <div class="plan-card popular">
+        <div class="popular-badge">⭐ Le plus populaire</div>
+        <div class="plan-name">Pro</div>
+        <!-- Price with strikethrough promo -->
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+          <div class="plan-price" style="margin-bottom:0"><strong>4,99</strong><span>€ / mois</span></div>
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:1px">
+            <span style="font-size:14px;color:#bbb;text-decoration:line-through;font-weight:600">7 €</span>
+            <span style="font-size:10px;font-weight:700;color:#ef4444;background:#fef2f2;border-radius:100px;padding:1px 7px;white-space:nowrap">Prix revu ↓</span>
+          </div>
+        </div>
+        <p class="plan-desc">100 photos par mois + suggestions de plats et rapport mensuel envoyé par email.</p>
+        <ul class="plan-features">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            100 photos analysées par mois
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Chatbot IA illimité 24/7
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Suggestions de plats personnalisées
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Rapport mensuel envoyé par email
+          </li>
+          <li class="off">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Plan calories hebdomadaire
+          </li>
+        </ul>
+        <a href="#" class="plan-btn plan-btn-lime">Essayer 7 jours gratuits</a>
+      </div>
+
+      <!-- Plan 3 — Premium -->
+      <div class="plan-card">
+        <div class="plan-name">Premium</div>
+        <div class="plan-price"><strong>9,99</strong><span>€ / mois</span></div>
+        <p class="plan-desc">L'expérience complète avec plan calorique hebdomadaire et rapport par semaine.</p>
+        <ul class="plan-features">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Tout du plan Pro
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Photos analysées <strong>illimitées</strong>
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Plan calories hebdomadaire sur mesure
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Rapport hebdomadaire envoyé par email
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Accès prioritaire aux nouvelles fonctionnalités
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:10px;color:#9ca3af;font-size:13px">
+            <span style="font-size:16px;margin-top:-2px">🚀</span>
+            <span><strong style="color:#374151">Bientôt :</strong> suivi sportif, intégration balance connectée, coach vocal IA</span>
+          </li>
+        </ul>
+        <a href="#" class="plan-btn plan-btn-dark">Essayer 7 jours gratuits</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-inner">
+    <div class="section-label" data-i18n="testi_label">Témoignages</div>
+    <h2 data-i18n="testi_h2">Ils ont transformé<br>leur alimentation.</h2>
+    <p class="section-sub">Des milliers d'utilisateurs font déjà confiance à DietVision pour atteindre leurs objectifs.</p>
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testi-text">« En 6 semaines avec DietVision, j'ai perdu 5 kg sans régime contraignant. Le coach IA me donne des conseils adaptés à ma cuisine africaine. »</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#C8FF00;color:#111">A</div>
+          <div class="testi-info"><strong>Aminata D.</strong><span>Dakar, Sénégal</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testi-text">« Le scan photo est bluffant. Je prends en photo mon thiéboudienne et l'app me donne les macros en 2 secondes. Indispensable ! »</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#111;color:#C8FF00">K</div>
+          <div class="testi-info"><strong>Kofi M.</strong><span>Accra, Ghana</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testi-text">« Le plan Premium vaut vraiment le prix. Mon coach IA a créé un plan calorique complet sur mesure et je reçois mon rapport chaque semaine. Je me sens mieux que jamais. »</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#2a6e00;color:#fff">F</div>
+          <div class="testi-info"><strong>Fatou T.</strong><span>Abidjan, Côte d'Ivoire</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="section-inner">
+    <div class="section-label" data-i18n="faq_label">FAQ</div>
+    <h2 style="margin-bottom:48px">Questions fréquentes.</h2>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Comment fonctionne l'essai gratuit de 7 jours ?
+          <div class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-a">Inscrivez-vous et accédez à toutes les fonctionnalités de votre plan pendant 7 jours sans payer. Aucune carte bancaire n'est requise. À la fin de la période d'essai, choisissez de continuer ou non.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Puis-je changer de plan à tout moment ?
+          <div class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-a">Oui, vous pouvez passer à un plan supérieur ou inférieur à tout moment depuis l'application. La différence est calculée au prorata.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Quels moyens de paiement acceptez-vous ?
+          <div class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-a">Nous acceptons les cartes bancaires, Mobile Money (Orange Money, MTN MoMo, Wave), ainsi que CinetPay pour les paiements en Afrique de l'Ouest.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          L'app fonctionne-t-elle pour les cuisines africaines ?
+          <div class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-a">Absolument. Notre base de données inclut les plats typiques d'Afrique de l'Ouest (thiéboudienne, yassa, attiéké, fufu, etc.) et notre IA reconnaît visuellement ces aliments.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Mes données alimentaires sont-elles privées ?
+          <div class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </button>
+        <div class="faq-a">Vos données sont chiffrées et ne sont jamais partagées avec des tiers. Vous pouvez demander la suppression de vos données à tout moment depuis l'application.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<div class="cta-section">
+  <div style="max-width:600px;margin:0 auto">
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(200,255,0,0.1);border:1px solid rgba(200,255,0,0.2);color:#C8FF00;font-size:12px;font-weight:700;padding:6px 14px;border-radius:100px;letter-spacing:0.5px;margin-bottom:28px">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span data-i18n="cta_badge">7 jours gratuits · Sans engagement</span>
+    </div>
+    <h2 data-i18n="cta_h2">Prêt·e à changer<br>votre rapport à la nourriture ?</h2>
+    <p data-i18n="cta_sub">Rejoignez les milliers d'utilisateurs qui ont transformé leur alimentation avec DietVision.</p>
+    <p>Rejoignez les milliers d'utilisateurs qui ont transformé leur alimentation avec DietVision.</p>
+    <div class="cta-stores">
+      <a href="#" class="store-badge">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        <div class="store-badge-label"><small>Télécharger sur l'</small><strong>App Store</strong></div>
+      </a>
+      <a href="#" class="store-badge">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.35.2.74.24 1.12.1l12.09-6.97-2.59-2.59-10.62 9.46zm15.48-9.09L16.2 13.1l2.72-2.72L21.7 12c.78.45.78 1.18 0 1.63l-3.04 1.04zM2.06.69C1.71 1.01 1.5 1.53 1.5 2.22v19.56c0 .69.21 1.21.56 1.53l.08.07L13.22 12v-.28L2.14.62l-.08.07zm11.67 12.87L2.06 24l12.09-6.97-2.42-2.42.08.07L13.73 12v.56z"/></svg>
+        <div class="store-badge-label"><small>Disponible sur</small><strong>Google Play</strong></div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo" style="font-size:18px;font-weight:800;letter-spacing:-0.5px">
+      <span style="color:white">Diet</span><span style="color:#C8FF00">Vision</span>
+    </div>
+    <div class="footer-links">
+      <a href="#">Confidentialité</a>
+      <a href="#">CGU</a>
+      <a href="#">Contact</a>
+      <a href="#">Admin</a>
+    </div>
+    <div class="footer-copy"><span data-i18n="footer_copy">© 2026 DietVision. Tous droits réservés.</span></div>
+  </div>
+</footer>
+
+<script>
+// ── Parallax mouse effect on phone ────────────────────────
+const phoneWrap = document.querySelector('.phone-wrap');
+const heroVisual = document.querySelector('.hero-visual');
+
+if (phoneWrap && heroVisual) {
+  document.addEventListener('mousemove', (e) => {
+    const rect = heroVisual.getBoundingClientRect();
+    // Normalized -1 to 1
+    const cx = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+    const cy = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+
+    const rotX = -cy * 8;   // tilt vertical (max ±8deg)
+    const rotY =  cx * 12;  // tilt horizontal (max ±12deg)
+    const tx   =  cx * 14;  // translate X (max ±14px)
+    const ty   =  cy * 8;   // translate Y (max ±8px)
+
+    // Combine with float animation via CSS custom property
+    phoneWrap.style.setProperty('--px', `${tx}px`);
+    phoneWrap.style.transform = `translateX(${tx}px) translateY(${ty}px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    phoneWrap.style.transition = 'transform 0.08s linear';
+    phoneWrap.style.animationPlayState = 'paused';
+  });
+
+  // Reset on mouse leave — resume float
+  document.querySelector('.hero')?.addEventListener('mouseleave', () => {
+    phoneWrap.style.transform = '';
+    phoneWrap.style.transition = 'transform 0.8s ease';
+    phoneWrap.style.animationPlayState = 'running';
+  });
+}
+
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// Animate on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.step, .plan-card, .testi-card, .feat-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+
+// ── i18n ──────────────────────────────────────────────────
+const LANGS = {
+  fr: {
+    nav_how: 'Comment ça marche', nav_pricing: 'Tarifs', nav_faq: 'FAQ',
+    nav_cta: 'Essai gratuit 7 jours',
+    hero_badge: 'IA · Nutrition · Suivi',
+    hero_h1: "Mange mieux.<br>Avec l'<em>intelligence</em><br>comme coach.",
+    hero_sub: "Scannez vos repas, suivez vos macros et discutez avec un coach IA personnel. Votre transformation commence aujourd'hui.",
+    hero_cta: 'Commencer gratuitement',
+    hero_how: 'Voir comment ça marche',
+    tag1: '410 kcal analysées', tag2: 'Score santé : 9/10',
+    how_label: 'Comment ça marche',
+    how_h2: 'Simple comme<br>prendre une photo.',
+    how_sub: "Pas de saisie manuelle fastidieuse. DietVision analyse vos repas en quelques secondes grâce à l'IA.",
+    step1_h: 'Photographiez votre repas', step1_p: "Prenez une photo ou scannez un code-barres. Notre IA identifie les aliments et calcule instantanément les valeurs nutritionnelles.",
+    step2_h: 'Suivez vos macros', step2_p: "Calories, protéines, glucides, lipides — tout est tracé automatiquement. Votre historique est disponible en un coup d'œil.",
+    step3_h: 'Chattez avec votre coach IA', step3_p: "Posez toutes vos questions nutritionnelles. Votre coach IA personnalisé répond 24/7 et s'adapte à vos objectifs.",
+    feat_label: 'Fonctionnalités',
+    feat_h2: 'Tout ce dont vous<br>avez besoin.',
+    feat_sub: "Une app complète pour prendre le contrôle de votre alimentation, sans prise de tête.",
+    f1_t: 'Analyse IA instantanée', f1_s: "Reconnaissance d'aliments par photo en moins de 3 secondes",
+    f2_t: 'Historique complet', f2_s: "Tous vos repas archivés, graphiques hebdomadaires et mensuels",
+    f3_t: 'Coach IA illimité', f3_s: "Chatbot nutritionnel disponible 24/7, sans limite de messages",
+    f4_t: 'Suggestions personnalisées', f4_s: "Plans alimentaires adaptés à vos objectifs et préférences",
+    f5_t: 'Objectifs & progression', f5_s: "Définissez vos cibles et suivez vos progrès semaine par semaine",
+    pricing_label: 'Tarifs', pricing_h2: 'Choisissez votre plan.',
+    pricing_sub: "Commencez gratuitement, sans carte bancaire. Passez au premium quand vous êtes prêt·e.",
+    trial_title: '7 jours d\'essai gratuit sur tous les plans',
+    trial_sub: 'Aucune carte requise · Annulation à tout moment',
+    trial_cta: 'Commencer l\'essai',
+    plan_try: 'Essayer 7 jours gratuits',
+    testi_label: 'Témoignages', testi_h2: 'Ils ont transformé<br>leur alimentation.',
+    testi_sub: "Des milliers d'utilisateurs font déjà confiance à DietVision pour atteindre leurs objectifs.",
+    faq_label: 'FAQ', faq_h2: 'Questions fréquentes.',
+    cta_badge: '7 jours gratuits · Sans engagement',
+    cta_h2: "Prêt·e à changer<br>votre rapport à la nourriture ?",
+    cta_sub: "Rejoignez les milliers d'utilisateurs qui ont transformé leur alimentation avec DietVision.",
+    footer_copy: '© 2026 DietVision. Tous droits réservés.',
+  },
+  en: {
+    nav_how: 'How it works', nav_pricing: 'Pricing', nav_faq: 'FAQ',
+    nav_cta: '7-day free trial',
+    hero_badge: 'AI · Nutrition · Tracking',
+    hero_h1: "Eat better.<br>With <em>intelligence</em><br>as your coach.",
+    hero_sub: "Scan your meals, track your macros and chat with a personal AI coach. Your transformation starts today.",
+    hero_cta: 'Get started for free',
+    hero_how: 'See how it works',
+    tag1: '410 kcal analyzed', tag2: 'Health score: 9/10',
+    how_label: 'How it works',
+    how_h2: 'As simple as taking<br>a photo.',
+    how_sub: "No tedious manual entry. DietVision analyzes your meals in seconds thanks to AI.",
+    step1_h: 'Photograph your meal', step1_p: "Take a photo or scan a barcode. Our AI identifies the foods and instantly calculates the nutritional values.",
+    step2_h: 'Track your macros', step2_p: "Calories, proteins, carbs, fats — everything is tracked automatically. Your history is available at a glance.",
+    step3_h: 'Chat with your AI coach', step3_p: "Ask all your nutrition questions. Your personalized AI coach responds 24/7 and adapts to your goals.",
+    feat_label: 'Features',
+    feat_h2: 'Everything you<br>need.',
+    feat_sub: "A complete app to take control of your diet, without the hassle.",
+    f1_t: 'Instant AI analysis', f1_s: "Food recognition by photo in less than 3 seconds",
+    f2_t: 'Full history', f2_s: "All your meals archived, weekly and monthly charts",
+    f3_t: 'Unlimited AI coach', f3_s: "Nutrition chatbot available 24/7, no message limit",
+    f4_t: 'Personalized suggestions', f4_s: "Meal plans tailored to your goals and preferences",
+    f5_t: 'Goals & progress', f5_s: "Set your targets and track your progress week by week",
+    pricing_label: 'Pricing', pricing_h2: 'Choose your plan.',
+    pricing_sub: "Start for free, no credit card required. Upgrade to premium when you're ready.",
+    trial_title: '7-day free trial on all plans',
+    trial_sub: 'No card required · Cancel anytime',
+    trial_cta: 'Start free trial',
+    plan_try: 'Try free for 7 days',
+    testi_label: 'Testimonials', testi_h2: 'They transformed<br>their diet.',
+    testi_sub: "Thousands of users already trust DietVision to reach their goals.",
+    faq_label: 'FAQ', faq_h2: 'Frequently asked questions.',
+    cta_badge: '7 days free · No commitment',
+    cta_h2: "Ready to change your<br>relationship with food?",
+    cta_sub: "Join thousands of users who transformed their diet with DietVision.",
+    footer_copy: '© 2026 DietVision. All rights reserved.',
+  }
+};
+
+let currentLang = 'fr';
+
+function toggleLang() {
+  currentLang = currentLang === 'fr' ? 'en' : 'fr';
+  applyLang(currentLang);
+}
+
+function applyLang(lang) {
+  const t = LANGS[lang];
+  document.documentElement.lang = lang;
+
+  // Toggle button
+  document.getElementById('lang-flag').textContent = lang === 'fr' ? '🇫🇷' : '🇬🇧';
+  document.getElementById('lang-label').textContent = lang === 'fr' ? 'FR' : 'EN';
+
+  // Translate all data-i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+
+  // Page title
+  document.title = lang === 'fr'
+    ? 'DietVision — Mange. Scanne. Progresse.'
+    : 'DietVision — Eat. Scan. Progress.';
+
+  // Floating tags
+  const tags = document.querySelectorAll('.floating-tag span');
+  if (tags[0]) tags[0].textContent = t.tag1;
+  if (tags[1]) tags[1].textContent = t.tag2;
+
+  // "Voir comment ça marche" button — simple text update
+  const howBtn = document.querySelector('.btn-outline[href="#how"]');
+  if (howBtn) howBtn.textContent = t.hero_how;
+
+  // Steps
+  const stepHs = document.querySelectorAll('.step h3');
+  const stepPs = document.querySelectorAll('.step p');
+  [['step1_h','step1_p'],['step2_h','step2_p'],['step3_h','step3_p']].forEach(([hk,pk], i) => {
+    if (stepHs[i]) stepHs[i].textContent = t[hk];
+    if (stepPs[i]) stepPs[i].textContent = t[pk];
+  });
+
+  // Features strip
+  const featH = document.querySelector('.features-strip h2');
+  if (featH) featH.innerHTML = t.feat_h2;
+  const featSub = document.querySelector('.features-strip p');
+  if (featSub) featSub.textContent = t.feat_sub;
+  const featLabels = document.querySelectorAll('.features-strip .section-label');
+  if (featLabels[0]) featLabels[0].textContent = t.feat_label;
+  const featItems = document.querySelectorAll('.feature-item-text');
+  [['f1_t','f1_s'],['f2_t','f2_s'],['f3_t','f3_s'],['f4_t','f4_s'],['f5_t','f5_s']].forEach(([tk,sk], i) => {
+    if (featItems[i]) {
+      featItems[i].querySelector('strong').textContent = t[tk];
+      featItems[i].querySelector('span').textContent = t[sk];
+    }
+  });
+
+  // Feat cards
+  const fcards = document.querySelectorAll('.feat-card');
+  [['f1_t','f1_s'],['f2_t','f2_s'],['f3_t','f3_s'],['f4_t','f4_s']].forEach(([tk,sk], i) => {
+    if (fcards[i]) {
+      const h4 = fcards[i].querySelector('h4');
+      const p = fcards[i].querySelector('p');
+      if (h4) h4.textContent = t[tk];
+      if (p) p.textContent = t[sk];
+    }
+  });
+
+  // Trial banner
+  const trialStrong = document.querySelector('.free-trial-banner strong');
+  const trialSpan = document.querySelector('.free-trial-banner span');
+  const trialCta = document.querySelector('.free-trial-cta');
+  if (trialStrong) trialStrong.textContent = t.trial_title;
+  if (trialSpan) trialSpan.textContent = t.trial_sub;
+  if (trialCta) trialCta.textContent = t.trial_cta;
+
+  // Plan buttons
+  document.querySelectorAll('.plan-btn').forEach(btn => {
+    btn.textContent = t.plan_try;
+  });
+
+  // FAQ h2
+  const faqH2 = document.querySelector('#faq h2');
+  if (faqH2) faqH2.textContent = t.faq_h2;
+
+  // Testi sub
+  const testiSub = document.querySelector('.testimonials .section-sub');
+  if (testiSub) testiSub.textContent = t.testi_sub;
+
+  // CTA section — handled by data-i18n attributes
+}
+
+</script>
+</body>
+</html>
