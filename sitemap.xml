@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- Page principale FR (défaut) -->
+  <url>
+    <loc>https://diet-vision.com/</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://diet-vision.com/"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://diet-vision.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://diet-vision.com/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://diet-vision.com/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://diet-vision.com/"/>
+  </url>
+
+  <!-- Version EN -->
+  <url>
+    <loc>https://diet-vision.com/?lang=en</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://diet-vision.com/"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://diet-vision.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://diet-vision.com/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://diet-vision.com/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://diet-vision.com/"/>
+  </url>
+
+  <!-- Version DE -->
+  <url>
+    <loc>https://diet-vision.com/?lang=de</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://diet-vision.com/"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://diet-vision.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://diet-vision.com/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://diet-vision.com/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://diet-vision.com/"/>
+  </url>
+
+  <!-- Version ES -->
+  <url>
+    <loc>https://diet-vision.com/?lang=es</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://diet-vision.com/"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://diet-vision.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://diet-vision.com/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://diet-vision.com/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://diet-vision.com/"/>
+  </url>
+
+</urlset>

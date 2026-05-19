@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# Bloquer le dashboard admin
+Disallow: /admin/
+Disallow: /admin
+
+# Bloquer les paramètres techniques inutiles
+Disallow: /*?utm_*
+Disallow: /*?ref=*
+
+Sitemap: https://diet-vision.com/sitemap.xml
