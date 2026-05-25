@@ -341,28 +341,35 @@
     .free-trial-banner strong { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
     .free-trial-banner span { font-size: 14px; color: rgba(0,0,0,0.6); }
     .free-trial-cta { background: var(--dark); color: white; padding: 12px 24px; border-radius: 100px; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
-    .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .plan-card { background: white; border-radius: 24px; padding: 32px; border: 2px solid var(--border); position: relative; transition: border-color 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; }
-    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; flex: 1; padding-bottom: 32px; }
+    .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .plan-card { background: white; border-radius: 24px; padding: 28px 24px; border: 2px solid var(--border); position: relative; transition: border-color 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; flex: 1; padding-bottom: 28px; }
     .plan-card:hover { border-color: rgba(200,255,0,0.5); box-shadow: 0 8px 40px rgba(200,255,0,0.1); }
     .plan-card.popular { border-color: var(--lime); box-shadow: 0 8px 40px rgba(200,255,0,0.15); }
+    .plan-card.vip { border-color: #FFD700; box-shadow: 0 8px 40px rgba(255,215,0,0.18); background: linear-gradient(160deg, #fffdf0 0%, #fff 60%); }
+    .plan-card.vip:hover { border-color: #FFD700; box-shadow: 0 12px 48px rgba(255,215,0,0.28); }
     .popular-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--lime); color: var(--dark); font-size: 11px; font-weight: 800; padding: 4px 14px; border-radius: 100px; letter-spacing: 0.5px; white-space: nowrap; }
+    .vip-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: linear-gradient(90deg,#FFD700,#FF8C00); color: #111; font-size: 11px; font-weight: 800; padding: 4px 14px; border-radius: 100px; letter-spacing: 0.5px; white-space: nowrap; }
     .plan-name { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gray); margin-bottom: 8px; }
+    .plan-card.vip .plan-name { color: #b8860b; }
     .plan-price { display: flex; align-items: baseline; gap: 4px; margin-bottom: 4px; }
-    .plan-price strong { font-size: 52px; font-weight: 900; letter-spacing: -3px; line-height: 1; }
-    .plan-price span { font-size: 16px; color: var(--gray); }
-    .plan-desc { font-size: 13px; color: var(--gray); margin-bottom: 28px; line-height: 1.5; }
-    .plan-features li { font-size: 14px; display: flex; align-items: flex-start; gap: 10px; color: #374151; }
+    .plan-price strong { font-size: 44px; font-weight: 900; letter-spacing: -2px; line-height: 1; }
+    .plan-price span { font-size: 15px; color: var(--gray); }
+    .plan-price-free { font-size: 44px; font-weight: 900; letter-spacing: -2px; line-height: 1; color: var(--dark); margin-bottom: 4px; }
+    .plan-desc { font-size: 13px; color: var(--gray); margin-bottom: 24px; line-height: 1.5; }
+    .plan-features li { font-size: 13px; display: flex; align-items: flex-start; gap: 9px; color: #374151; }
     .plan-features li svg { flex-shrink: 0; margin-top: 2px; color: var(--green); }
     .plan-features li.off { color: #bbb; }
     .plan-features li.off svg { color: #ddd; }
-    .plan-btn { display: block; text-align: center; padding: 14px; border-radius: 100px; font-size: 14px; font-weight: 700; text-decoration: none; transition: all 0.15s; }
+    .plan-btn { display: block; text-align: center; padding: 13px; border-radius: 100px; font-size: 14px; font-weight: 700; text-decoration: none; transition: all 0.15s; }
     .plan-btn-dark { background: var(--dark); color: white; }
     .plan-btn-dark:hover { background: #333; }
     .plan-btn-lime { background: var(--lime); color: var(--dark); }
     .plan-btn-lime:hover { background: #d8ff33; }
     .plan-btn-outline { border: 2px solid var(--border); color: var(--dark); }
     .plan-btn-outline:hover { border-color: var(--dark); }
+    .plan-btn-gold { background: linear-gradient(90deg,#FFD700,#FF8C00); color: #111; }
+    .plan-btn-gold:hover { filter: brightness(1.08); }
 
     /* TESTIMONIALS */
     .testimonials { background: white; }
@@ -415,9 +422,12 @@
       .step-connector { display: none; }
       .features-strip { padding: 72px 24px; }
       .features-strip .section-inner { grid-template-columns: 1fr; }
-      .plans { grid-template-columns: 1fr; }
+      .plans { grid-template-columns: repeat(2, 1fr); }
       .testimonials-grid { grid-template-columns: 1fr; }
       footer { padding: 32px 24px; }
+    }
+    @media (max-width: 540px) {
+      .plans { grid-template-columns: 1fr; }
       .footer-inner { flex-direction: column; align-items: flex-start; }
     }
   </style>
@@ -634,6 +644,15 @@
         <div style="height:12px;width:95%;background:#2a2a2a;border-radius:4px;margin-bottom:24px"></div>
         <div style="height:44px;background:#2a2a2a;border-radius:8px"></div>
       </div>
+      <!-- 4ème skeleton VIP -->
+      <div class="plan-card vip" style="opacity:.4;pointer-events:none" aria-hidden="true">
+        <div style="height:18px;width:60%;background:#e8d070;border-radius:6px;margin-bottom:12px"></div>
+        <div style="height:36px;width:80%;background:#e8d070;border-radius:6px;margin-bottom:16px"></div>
+        <div style="height:12px;width:100%;background:#e8d070;border-radius:4px;margin-bottom:8px"></div>
+        <div style="height:12px;width:90%;background:#e8d070;border-radius:4px;margin-bottom:8px"></div>
+        <div style="height:12px;width:95%;background:#e8d070;border-radius:4px;margin-bottom:24px"></div>
+        <div style="height:44px;background:#e8d070;border-radius:8px"></div>
+      </div>
     </div>
   </div>
 
@@ -644,8 +663,11 @@ const _DV_SVG_CROSS = '<svg width="16" height="16" viewBox="0 0 24 24" fill="non
 
 const _DV_BADGE = {
   popular:     { fr: '&#11088; Le plus populaire', en: '&#11088; Most popular',   de: '&#11088; Am beliebtesten', es: '&#11088; El más popular' },
-  recommended: { fr: '&#9733; Recommandé',         en: '&#9733; Recommended',      de: '&#9733; Empfohlen',        es: '&#9733; Recomendado'    }
+  recommended: { fr: '&#9733; Recommandé',         en: '&#9733; Recommended',      de: '&#9733; Empfohlen',        es: '&#9733; Recomendado'    },
+  vip:         { fr: '&#128142; VIP Exclusif',      en: '&#128142; VIP Exclusive',  de: '&#128142; VIP Exklusiv',   es: '&#128142; VIP Exclusivo' }
 };
+
+const _DV_FREE_LABEL = { fr: 'Gratuit', en: 'Free', de: 'Kostenlos', es: 'Gratis' };
 
 const _DV_FREQ = {
   monthly:    { fr: 'mois',      en: 'month',   de: 'Monat',  es: 'mes'       },
@@ -721,19 +743,30 @@ function _dvBuildCard(plan, index, lang) {
   const ctaLabel    = tr.cta_label || trFr.cta_label || plan.cta_label ||
                       (LANGS[lang] && LANGS[lang].plan_try ? LANGS[lang].plan_try : 'Essayer {N} jours gratuits');
 
-  const isPopular = plan.badge === 'popular' || plan.badge === 'recommended';
-  const priceEurCents = (plan.prices && plan.prices.EUR) ? plan.prices.EUR : plan.price_eur_cents;
+  const isVip     = (plan.slug || '').toLowerCase().startsWith('vip');
+  const isPopular = !isVip && (plan.badge === 'popular' || plan.badge === 'recommended');
+  const priceEurCents = (plan.prices && plan.prices.EUR != null) ? plan.prices.EUR : (plan.price_eur_cents || 0);
+  const isFree    = priceEurCents === 0;
   const origCents = plan.original_price_eur_cents || 0;
   const freq = (_DV_FREQ[plan.billing_frequency] && _DV_FREQ[plan.billing_frequency][lang]) || plan.billing_frequency;
-  const ctaStyle = plan.cta_style || (isPopular ? 'lime' : (index === 0 ? 'outline' : 'dark'));
+  const ctaStyle = plan.cta_style || (isVip ? 'gold' : isPopular ? 'lime' : (isFree ? 'outline' : 'dark'));
 
   // Badge
-  const badgeLabel = plan.badge && _DV_BADGE[plan.badge] ? _DV_BADGE[plan.badge][lang] || _DV_BADGE[plan.badge]['fr'] : null;
-  const badgeHtml = badgeLabel ? `<div class="popular-badge">${badgeLabel}</div>` : '';
+  let badgeHtml = '';
+  if (isVip) {
+    const vipLabel = _DV_BADGE['vip'][lang] || _DV_BADGE['vip']['fr'];
+    badgeHtml = `<div class="vip-badge">${vipLabel}</div>`;
+  } else if (plan.badge && _DV_BADGE[plan.badge]) {
+    const badgeLabel = _DV_BADGE[plan.badge][lang] || _DV_BADGE[plan.badge]['fr'];
+    badgeHtml = `<div class="popular-badge">${badgeLabel}</div>`;
+  }
 
   // Prix
   let priceHtml;
-  if (origCents > 0) {
+  if (isFree) {
+    const freeLabel = _DV_FREE_LABEL[lang] || _DV_FREE_LABEL['fr'];
+    priceHtml = `<div class="plan-price-free">${freeLabel}</div>`;
+  } else if (origCents > 0) {
     priceHtml = `<div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
       <div class="plan-price" style="margin-bottom:0"><strong>${_dvFormatPrice(priceEurCents, lang)}</strong><span>€ / ${freq}</span></div>
       <div style="display:flex;flex-direction:column;align-items:flex-start;gap:1px">
@@ -747,7 +780,9 @@ function _dvBuildCard(plan, index, lang) {
   const featuresHtml = features.map(f => `<li>${_DV_SVG_CHECK} ${f}</li>`).join('');
   const excludedHtml = excluded.map(f => `<li class="off">${_DV_SVG_CROSS} ${f}</li>`).join('');
 
-  return `<div class="plan-card${isPopular ? ' popular' : ''}">
+  const cardClass = isVip ? 'plan-card vip' : isPopular ? 'plan-card popular' : 'plan-card';
+
+  return `<div class="${cardClass}">
     ${badgeHtml}
     <div class="plan-name">${name}</div>
     ${priceHtml}
